@@ -14,15 +14,10 @@ include "../../Support/Math.dfy"
 import opened MonotonicityProps
 import opened MathSupport 
 
-ghost function Gap(h:(nat,nat) -> int, x:nat, y:nat, c:int): nat
-{
-  if 0 < x && h(x-1,y) < c then c - h(x-1,y) else 0
-}
-
 ghost function F(h:(nat,nat) -> int, x:nat, y:nat, n:nat, c:int): nat
 requires Ordered2DNat(h, Asc, Incr)
 requires x <= n
-decreases x, Gap(h,x,y,c)
+decreases x + maximum(0, c - h(0,y))
 {
   if x == 0 then
     0
@@ -45,7 +40,7 @@ ensures z == F(h,n,0,n,c)
   while x > 0
     invariant x <= n
     invariant z + F(h,x,y,n,c) == F(h,n,0,n,c)
-    decreases x, Gap(h,x,y,c)
+    decreases x + maximum(0, c - h(0,y))
   {
     if h(x-1,y) < c 
     {

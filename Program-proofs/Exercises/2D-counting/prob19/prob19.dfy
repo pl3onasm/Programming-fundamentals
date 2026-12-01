@@ -31,16 +31,20 @@ ensures z == ???
       T
         {Q : Z = z}
       
-    Note that Z (uppercase) is a specification constant, not a program variable, 
-    whereas z (lowercase) is a program variable. Also note that the domain of i 
-    and j is not explicitly bounded in the specification. From c < h(n,0) and 
-    monotonicity in both arguments, it follows that all matching points must 
-    satisfy i < n. Thus the first coordinate is effectively bounded. The second 
-    coordinate, however, remains unbounded in the specification. This is exactly 
-    where the challenge of this exercise lies: the termination proof for T cannot 
-    rely on a fixed upper bound for j, but has to use the strict increase of h 
-    in its second argument.
+    Note that Z (uppercase) is a specification constant, not a program
+    variable, whereas z (lowercase) is a program variable. Also note that
+    the domain of i and j is not explicitly bounded in the specification.
+    From c < h(n,0) and monotonicity in both arguments, it follows that
+    all matching points must satisfy i < n. Thus the first coordinate is
+    effectively bounded, whereas the second coordinate remains unbounded.
 
-    The time complexity of T should be in O(n).
+    Hint for termination: consider the remaining semi-infinite strip
+    0 ≤ i < x and y ≤ j. A westward move decrements x; a northward move
+    increments y. Although y is unbounded in the specification, we can
+    construct a single natural-valued variant by measuring the gap to c
+    at the fixed first coordinate 0, rather than at (x-1,y). This ensures
+    that the variant function remains natural-valued and strictly 
+    decreases at each loop iteration.
+
   */
-} 
+}

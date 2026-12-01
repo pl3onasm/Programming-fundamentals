@@ -3,9 +3,9 @@
     description: extra practice in Dafny, 2D-counting,
     fully formal solution to prob19
     This is exercise 9.21 from the PC reader
-    NOTE: This solution is machine verified end to end, as described
-    in the general note on proof styles (see the README in the 
-    Exercises folder)
+    NOTE: This solution follows the end-to-end machine-verification
+    style described in the general note on proof styles (see the
+    README in the Exercises folder).
 */
 
 include "../../Support/Monotonicity.dfy"
@@ -159,14 +159,6 @@ lemma DiscardColumn(h:(nat,nat) -> int, x:nat, y:nat, c:int)
 }
 
 //========================================================================
-// Measures the remaining value gap between the current point and the 
-// target value c.
-ghost function Gap(h:(nat,nat) -> int, x:nat, y:nat, c:int): nat
-{
-  if x > 0 && h(x-1,y) < c then c - h(x-1,y) else 0
-}
-
-//========================================================================
 // Counts all matching points by repeatedly moving north or west.
 method problem19(h:(nat,nat) -> int, n:nat, c:int)
 returns (z:int)
@@ -179,16 +171,28 @@ ensures z == |MatchingSet(h,n,0,c)|
 
   while x > 0
     invariant x <= n
+
       // z stores the number of matching points already counted, while
       // |MatchingSet(h,x,y,c)| represents the number of remaining points
       // in the current semi-infinite strip. Their sum is the total number
       // of matching points in the original semi-infinite strip.
     invariant z + |MatchingSet(h,x,y,c)| == |MatchingSet(h,n,0,c)|
-    decreases x, Gap(h,x,y,c)
+
+      // The variant is a nonnegative integer. The second summand
+      // measures the gap to c at (0,y), rather than at (x-1,y).
+      // Its reference column is fixed, so a westward move cannot
+      // increase the gap. A northward move strictly decreases it.
+    decreases x + maximum(0, c - h(0,y))
   {
     if h(x-1,y) < c 
     {
       DiscardRow(h,x,y,c);
+
+        // Ascending order in the first argument implies
+        // h(0,y) ≤ h(x-1,y) < c, so the old gap (c - h(0,y)) is 
+        // positive. Strict increase in the second argument makes
+        // the new gap smaller (possibly 0). Since x is unchanged,
+        // the arithmetic variant strictly decreases.
       y := y+1;
     } 
     
@@ -196,6 +200,9 @@ ensures z == |MatchingSet(h,n,0,c)|
     {
       DiscardColumn(h,x,y,c);
       z := z + ord(h(x-1,y) == c);
+
+        // Moving west leaves y, and hence the gap, unchanged.
+        // Decrementing x decreases the variant by exactly 1.
       x := x-1;
     }
   }
