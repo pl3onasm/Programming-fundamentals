@@ -1,5 +1,5 @@
 
-/* file: sol5Annotated2026.dfy
+/* file: sol5Annotated.dfy
    author: David De Potter
    description: 2-3rd exam 2026, solution to problem 5
                 with annotations

@@ -146,22 +146,16 @@ ensures z == F(h,n,0,n,c)
         // z + F(h,x,y,n,c) = Z ∧ x > 0 ∧ h(x-1,y) < c
         //   ∧ x + maximum(0, c - h(0,y)) = V
         //   ( apply definition of F )
-        // z + F(h,x,y+1,n,c) = Z
-        //   ∧ x + maximum(0, c - h(0,y)) = V
+        // z + F(h,x,y+1,n,c) = Z ∧ x + maximum(0, c - h(0,y)) = V
         //   ( h is ascending in its first argument, so
         //     h(0,y) ≤ h(x-1,y) < c. Thus the old gap,
         //     maximum(0, c - h(0,y)), is positive.
         //     Since h is increasing in its second argument,
         //     h(0,y) < h(0,y+1). The new gap is therefore
         //     strictly smaller, even if it becomes 0. )
-      assert h(0,y) <= h(x-1,y);
-      assert h(0,y) < h(0,y+1);
-      assert maximum(0, c - h(0,y+1)) < maximum(0, c - h(0,y));
         // z + F(h,x,y+1,n,c) = Z ∧ x + maximum(0, c - h(0,y+1)) < V
-        //   ( increment y; x remains unchanged )
       y := y + 1;
-        // z + F(h,x,y,n,c) = Z
-        //   ∧ x + maximum(0, c - h(0,y)) < V
+        // z + F(h,x,y,n,c) = Z ∧ x + maximum(0, c - h(0,y)) < V
     }
 
     else
@@ -172,15 +166,13 @@ ensures z == F(h,n,0,n,c)
         // z + ord(h(x-1,y) == c) + F(h,x-1,y,n,c) = Z
         //   ∧ x + maximum(0, c - h(0,y)) = V
       z := z + ord(h(x-1,y) == c);
-        // z + F(h,x-1,y,n,c) = Z
-        //   ∧ x + maximum(0, c - h(0,y)) = V
+        // z + F(h,x-1,y,n,c) = Z ∧ x + maximum(0, c - h(0,y)) = V
         //   ( prepare for decrementing x; y stays unchanged,
         //     so the gap stays unchanged as well. Since x > 0,
         //     x-1 is nonnegative and the variant decreases by 1. )
         // z + F(h,x-1,y,n,c) = Z ∧ x-1 + maximum(0, c - h(0,y)) < V
       x := x - 1;
-        // z + F(h,x,y,n,c) = Z
-        //   ∧ x + maximum(0, c - h(0,y)) < V
+        // z + F(h,x,y,n,c) = Z ∧ x + maximum(0, c - h(0,y)) < V
     }
 
       // Collect branches:
