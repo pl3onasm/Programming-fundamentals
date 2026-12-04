@@ -11,7 +11,7 @@ $\Large{\color{darkkhaki}\text{Prob 1.1: }}\space{\Large\color{olive}\text{a}}$
 ```
 
 $\quad \lbrace \space x = A \space \land \space y = B \space \rbrace$  
-$\qquad \color{darkseagreen} (\space \text{add } 3 * y \text{ to both sides of } x = A \space)$
+$\qquad \color{darkseagreen} (\space \text{add } 3 * y \text{ to both sides of } x = A \space)$  
 $\quad \lbrace \space x + 3 * y = A + 3 * B \space \land \space y = B \space \rbrace$  
 $\qquad \color{darkseagreen} (\space \text{prepare } x := x + y \space)$  
 $\quad \lbrace \space (x + y) + 2 * y = A + 3 * B \space \rbrace$  
@@ -55,8 +55,8 @@ $\Large{\color{darkkhaki}\text{Prob 1.3: }}\space{\Large\color{olive}\text{a}}$
 $\quad \lbrace \space x = 2 * A + B \space \land \space y = A + 2 * B \space \rbrace$  
 $\qquad \color{darkseagreen} (\space \text{prepare parallel assignment;} \space$  
 $\qquad \color{darkseagreen} \space \space \space \text{form } 2 * x - y \text{ and } 2 * y - x \space)$  
-$\quad \lbrace \space 2 * x - y = 2 * (2 * A + B) - (A + 2 * B) \space \land$  
-$\qquad \quad 2 * y - x = 2 * (A + 2 * B) - (2 * A + B) \space \rbrace$  
+$\quad \lbrace \space 2 * x - y = 2 * (2 * A + B) - (A + 2 * B) \space$  
+$\qquad \land \space 2 * y - x = 2 * (A + 2 * B) - (2 * A + B) \space \rbrace$  
 $\qquad \color{darkseagreen} (\space \text{simplify both expressions} \space)$  
 $\quad \lbrace \space 2 * x - y = 3 * A \space \land \space 2 * y - x = 3 * B \space \rbrace$  
 $\qquad \color{darkseagreen} (\space \text{divide by 3} \space)$  
