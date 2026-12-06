@@ -11,8 +11,8 @@ $\Large{\color{darkkhaki}\text{Prob 1.1: }}\space{\Large\color{olive}\text{c}}$
 ```
 
 $\quad \lbrace \space x = A \space \land \space y = B \space \rbrace$  
-$\qquad \color{darkseagreen} (\space \text{prepare parallel assignment;} \space$
-$\qquad \color{darkseagreen} \space \space \space \text{form } 2 * x + y \text{ and } x - y \space)$
+$\qquad \color{darkseagreen} (\space \text{prepare parallel assignment;} \space$  
+$\qquad \color{darkseagreen} \space \space \space \text{form } 2 * x + y \text{ and } x - y \space)$  
 $\quad \lbrace \space 2 * x + y = 2 * A + B \space \land \space x - y = A - B \space \rbrace$  
 $\space \color{cornflowerblue} x,\space y := 2 * x + y,\ x - y;$  
 $\quad \lbrace \space x = 2 * A + B \space \land \space y = A - B \space \rbrace$  
